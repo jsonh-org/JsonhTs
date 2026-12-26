@@ -1656,7 +1656,7 @@ class JsonhReader {
     static #removeRange(input: string, start: number, count: number): string {
         return input.slice(0, start) + input.slice(start + count);
     }
-    static #trimAny(input: string, trimChars: ReadonlyArray<string>) {
+    static #trimAny(input: string, trimChars: ReadonlyArray<string>): string {
         let start: number = 0;
         let end: number = input.length;
 
