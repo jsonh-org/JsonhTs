@@ -7,7 +7,7 @@
   "types": "build/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "prepack": "node -e \"require('fs').copyFileSync('../README.md', './README.md')\""
+    "prepack": "node -e \"const fs = require('fs'); ['README.md', 'LICENSE.md'].forEach(file => fs.copyFileSync('../' + file, './' + file))\""
   },
   "repository": {
     "type": "git",
