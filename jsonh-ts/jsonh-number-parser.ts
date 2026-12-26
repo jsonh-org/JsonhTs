@@ -195,7 +195,7 @@ class JsonhNumberParser {
         }
         return Result.fromValue(integer);
     }
-    static #indexOfAny(input: string, chars: ReadonlyArray<string>): number {
+    static #indexOfAny(input: string, chars: readonly string[]): number {
         for (let i: number = 0; i < input.length; i++) {
             let char: string = input.at(i)!;
             if (chars.includes(char)) {

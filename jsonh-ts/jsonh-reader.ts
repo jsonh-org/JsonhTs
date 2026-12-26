@@ -31,25 +31,25 @@ class JsonhReader {
     /**
      * Characters that cannot be used unescaped in quoteless strings.
      */
-    get #reservedChars(): ReadonlyArray<string> {
+    get #reservedChars(): readonly string[] {
         return this.options.supportsVersion(JsonhVersion.V2) ? JsonhReader.#reservedCharsV2 : JsonhReader.#reservedCharsV1;
     }
     /**
      * Characters that cannot be used unescaped in quoteless strings in JSONH V1.
      */
-    static readonly #reservedCharsV1: ReadonlyArray<string> = ['\\', ',', ':', '[', ']', '{', '}', '/', '#', '"', '\''];
+    static readonly #reservedCharsV1: readonly string[] = ['\\', ',', ':', '[', ']', '{', '}', '/', '#', '"', '\''];
     /**
      * Characters that cannot be used unescaped in quoteless strings in JSONH V2.
      */
-    static readonly #reservedCharsV2: ReadonlyArray<string> = ['\\', ',', ':', '[', ']', '{', '}', '/', '#', '"', '\'', '@'];
+    static readonly #reservedCharsV2: readonly string[] = ['\\', ',', ':', '[', ']', '{', '}', '/', '#', '"', '\'', '@'];
     /**
      * Characters that are considered newlines.
      */
-    static readonly #newlineChars: ReadonlyArray<string> = ['\n', '\r', '\u2028', '\u2029'];
+    static readonly #newlineChars: readonly string[] = ['\n', '\r', '\u2028', '\u2029'];
     /**
      * Characters that are considered whitespace.
      */
-    static readonly #whitespaceChars: ReadonlyArray<string> = [
+    static readonly #whitespaceChars: readonly string[] = [
         '\u0020', '\u00A0', '\u1680', '\u2000', '\u2001', '\u2002', '\u2003', '\u2004', '\u2005',
         '\u2006', '\u2007', '\u2008', '\u2009', '\u200A', '\u202F', '\u205F', '\u3000', '\u2028',
         '\u2029', '\u0009', '\u000A', '\u000B', '\u000C', '\u000D', '\u0085',
@@ -1638,7 +1638,7 @@ class JsonhReader {
         }
         return false;
     }
-    #readAny(...options: ReadonlyArray<string>): string | null {
+    #readAny(...options: readonly string[]): string | null {
         // Peek char
         let next: string | null = this.#peek();
         if (next === null) {
@@ -1656,7 +1656,7 @@ class JsonhReader {
     static #removeRange(input: string, start: number, count: number): string {
         return input.slice(0, start) + input.slice(start + count);
     }
-    static #trimAny(input: string, trimChars: ReadonlyArray<string>): string {
+    static #trimAny(input: string, trimChars: readonly string[]): string {
         let start: number = 0;
         let end: number = input.length;
 
@@ -1670,7 +1670,7 @@ class JsonhReader {
 
         return input.slice(start, end);
     }
-    static #containsAnyExcept(input: string, allowed: ReadonlyArray<string>): boolean {
+    static #containsAnyExcept(input: string, allowed: readonly string[]): boolean {
         for (let char of input) {
             if (!allowed.includes(char)) {
                 return true;
